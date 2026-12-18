@@ -91,26 +91,30 @@ const porId = id => MISIONES.find(m => m.id === id) || null;
 // hitos: lugares de Arrecife que se ven por el camino [metros | 'meta', tipo, 'izq' | 'der']
 const RUTAS = {
   valterra: { tramos: [['R', 110], ['C', 90, 20], ['R', 150], ['O', 'recta'], ['R', 130], ['C', -45, 45], ['R', 90], ['C', -40, 60]],
-    costa: [[620, null, 'izq', 'charco']], hitos: [[40, 'centrosalud', 'der'], [700, 'barcas', 'izq'], ['meta', 'iglesia', 'der']] },
+    costa: [[620, null, 'izq', 'charco']], hitos: [[40, 'centrosalud', 'der'], [700, 'barcas', 'izq'], ['meta', 'iglesia', 'der']] , calles: [[0, 'Calle Benito Pérez Armas'], [260, 'Calle Adolfo Topham'], [400, 'Rambla Medular'], [560, 'Calle Dr. Alfonso Spínola'], [640, 'Avenida Marítima']] },
   titerroy: { tramos: [['R', 140], ['O', 'izquierda'], ['R', 170], ['C', 90, 18], ['R', 150], ['C', -90, 18], ['R', 120], ['O', 'recta']],
-    costa: [], hitos: [['meta', 'colegio', 'der'], [300, 'parque', 'izq']] },
+    costa: [], hitos: [['meta', 'colegio', 'der'], [300, 'parque', 'izq']] , calles: [[0, 'Calle Álvarez Rixo'], [330, 'Calle La Pinta'], [520, 'Calle Santa María'], [700, 'Calle El Naranjo']] },
   altavista: { tramos: [['R', 160], ['C', 35, 70], ['R', 200], ['O', 'derecha'], ['R', 220], ['C', -25, 90], ['R', 160]],
-    costa: [], hitos: [[120, 'panaderia', 'der'], [620, 'parque', 'der'], ['meta', 'mercadillo', 'izq']] },
+    costa: [], hitos: [[120, 'panaderia', 'der'], [620, 'parque', 'der'], ['meta', 'mercadillo', 'izq']] , calles: [[0, 'Calle Guillermo Topham'], [250, 'Calle Crucero de Baleares'], [440, 'Rotonda de Pancho Lasso'], [520, 'Rambla Medular'], [820, 'Calle Portugal']] },
   argana: { tramos: [['R', 120], ['C', -90, 18], ['R', 160], ['C', 90, 20], ['R', 180], ['O', 'recta'], ['R', 160], ['C', 60, 30], ['R', 140]],
-    costa: [], hitos: [[60, 'mudanza', 'der'], [700, 'parque', 'izq'], ['meta', 'mudanza', 'izq']] },
+    costa: [], hitos: [[60, 'mudanza', 'der'], [700, 'parque', 'izq'], ['meta', 'mudanza', 'izq']] , calles: [[0, 'Calle Isaac Viera'], [180, 'Calle Julio Romero de Torres'], [380, 'Calle Virgen de Covadonga'], [560, 'LZ-3'], [760, 'Calle Martínez Montañés'], [940, 'Calle Rivera']] },
   reducto: { tramos: [['R', 150], ['C', 90, 20], ['R', 180], ['O', 'izquierda'], ['R', 170], ['C', -30, 60], ['R', 400]],
-    costa: [[760, null, 'izq', 'mar']], hitos: [[820, 'playa', 'izq'], ['meta', 'granhotel', 'der'], [1100, 'playa', 'izq']] },
+    costa: [[760, null, 'izq', 'mar']], hitos: [[820, 'playa', 'izq'], ['meta', 'granhotel', 'der'], [1100, 'playa', 'izq']] , calles: [[0, 'Rambla Medular'], [340, 'Calle Coronel Ildefonso Valls de la Torre'], [560, 'Avenida Mancomunidad'], [760, 'Avenida Fred Olsen']] },
   naos: { tramos: [['R', 200], ['C', 30, 80], ['R', 260], ['O', 'recta'], ['R', 260], ['C', -40, 60], ['R', 300], ['C', 30, 80]],
-    costa: [[0, 520, 'der', 'puerto'], [760, null, 'der', 'mar']], hitos: [[120, 'barcas', 'der'], [380, 'barcas', 'der'], [880, 'sanjose', 'der'], ['meta', 'crucero', 'der']] },
+    costa: [[0, 520, 'der', 'puerto'], [760, null, 'der', 'mar']], hitos: [[120, 'barcas', 'der'], [380, 'barcas', 'der'], [880, 'sanjose', 'der'], ['meta', 'crucero', 'der']] , calles: [[0, 'Avenida Marítima'], [560, 'Avenida de Naos'], [860, 'Avenida Marítima'], [1320, 'Muelle de Los Mármoles']] },
   maneje: { tramos: [['R', 150], ['O', 'derecha'], ['R', 200], ['C', -90, 20], ['R', 220], ['O', 'izquierda'], ['R', 180], ['C', 45, 40], ['R', 160]],
-    costa: [], hitos: [[330, 'grua', 'der'], [880, 'grua', 'izq'], ['meta', 'parque', 'der']] },
+    costa: [], hitos: [[330, 'grua', 'der'], [880, 'grua', 'izq'], ['meta', 'parque', 'der']] , calles: [[0, 'Calle de Maneje'], [180, 'Rambla Medular'], [560, 'LZ-3'], [800, 'Calle El Fausto'], [1000, 'Calle El Rápido']] },
   sfjavier: { tramos: [['R', 170], ['C', 90, 20], ['R', 200], ['O', 'recta'], ['R', 230], ['C', -90, 18], ['R', 200], ['C', 30, 60]],
-    costa: [], hitos: [[200, 'parque', 'izq'], ['meta', 'centrosalud', 'der']] },
+    costa: [], hitos: [[200, 'parque', 'izq'], ['meta', 'centrosalud', 'der']] , calles: [[0, 'Calle de San Francisco Javier'], [200, 'Rambla Medular'], [620, 'Calle Velásquez'], [860, 'Calle Dr. Alfonso Spínola']] },
   bolas: { tramos: [['R', 180], ['C', -90, 18], ['R', 220], ['O', 'izquierda'], ['R', 200], ['C', 45, 40], ['R', 160], ['C', -60, 35], ['R', 300]],
-    costa: [[1130, null, 'izq', 'mar']], hitos: [[90, 'iglesia', 'izq'], [1180, 'granhotel', 'der'], ['meta', 'castillo', 'izq']], finMar: true },
+    costa: [[1130, null, 'izq', 'mar']], hitos: [[90, 'iglesia', 'izq'], [1180, 'granhotel', 'der'], ['meta', 'castillo', 'izq']], finMar: true , calles: [[0, 'Calle El Greco'], [230, 'Calle Triana'], [460, 'Calle Almirante Boado Endeiza'], [700, 'Avenida Mancomunidad'], [900, 'Calle Blas Cabrera Felipe'], [1110, 'Avenida La Marina']] },
   vuelta: { tramos: [['R', 150], ['C', 90, 20], ['R', 200], ['O', 'recta'], ['R', 230], ['C', -90, 18], ['R', 250], ['O', 'izquierda'], ['R', 260], ['C', 45, 40], ['R', 230], ['C', -30, 70], ['R', 500]],
-    costa: [[1680, null, 'der', 'mar']], hitos: [[60, 'barcas', 'izq'], [600, 'colegio', 'der'], [1300, 'parque', 'izq'], [1760, 'sanjose', 'der'], ['meta', 'crucero', 'der']] }
+    costa: [[1680, null, 'der', 'mar']], hitos: [[60, 'barcas', 'izq'], [600, 'colegio', 'der'], [1300, 'parque', 'izq'], [1760, 'sanjose', 'der'], ['meta', 'crucero', 'der']] , calles: [[0, 'Avenida Marítima'], [180, 'Calle Real (León y Castillo)'], [380, 'Rambla Medular'], [900, 'LZ-3'], [1280, 'Rambla Medular'], [1660, 'Avenida Marítima'], [2060, 'Muelle de Los Mármoles']] }
 };
+// calles reales de Arrecife por las que pasa cada misión (el trazado es una recreación libre)
+const BULEVARES = ['Rambla Medular', 'LZ-3'];
+function calleEn(g, s) { const c = (RUTAS[g.mision] || {}).calles || []; let n = c.length ? c[0][1] : ''; for (const [d, nom] of c) if (s >= d) n = nom; return n; }
+const esBulevar = (g, s) => BULEVARES.includes(calleEn(g, s));
 const ROTONDA = { recta: [['C', 40, 13], ['C', -80, 18], ['C', 40, 13]], izquierda: [['C', 40, 13], ['C', -170, 18], ['C', 40, 13]], derecha: [['C', 40, 13], ['C', -30, 18], ['C', 80, 15]] };
 // Convierte la lista de tramos en segmentos con su principio (x, z, rumbo) y su curvatura. Rumbo 0 = hacia +z; positivo = a la derecha.
 function trazar(m) {
@@ -345,7 +349,10 @@ function paso(g, e) {
   if (Math.abs(g.derrape) > 0.05) { g.x += g.derrape * DT; g.derrape *= Math.pow(0.12 + p.agarre * 0.2, DT * 2.5); }
   else g.derrape = 0;
   const dx = objetivo - g.x, lat = p.lateral * (mojado ? 0.85 : 1);
-  g.vx = Math.abs(dx) < lat * DT ? dx / DT : Math.sign(dx) * lat;
+  // como un volante de verdad: arranca de lado poco a poco, va recto a su velocidad y frena antes de llegar al carril
+  const acL = lat * 5, quiere = Math.sign(dx) * Math.min(lat, Math.sqrt(2 * acL * 0.8 * Math.abs(dx)));
+  g.vx = (g.vx || 0) + Math.max(-acL * DT, Math.min(acL * DT, quiere - (g.vx || 0)));
+  if (Math.abs(dx) < 0.02 && Math.abs(g.vx) < 0.4) { g.vx = 0; if (g.aqua <= 0 && !(g.sale > 1.2)) g.x = objetivo; }
   // En las curvas: si vas más rápido de lo que agarran las ruedas, el coche se va hacia fuera
   const k = curvatura(g, g.z), exceso = g.vel * g.vel * Math.abs(k) - agarreCurva(g);
   g.sale = 0;
@@ -532,7 +539,7 @@ function bot(g) {
   return { carril: Math.sign(mejor - g.carril), freno: frenar };
 }
 
-const API = { DT, CARRIL, COCHE, MISIONES, MEJORAS, PRECIOS, MAX_NIVEL, RUTAS, params, porId, nueva, paso, premio, maxPuntos, bot, carrilX, mitad, trazar, punto, curvatura, vCurva, curvaProxima, enRecta };
+const API = { DT, CARRIL, COCHE, MISIONES, MEJORAS, PRECIOS, MAX_NIVEL, RUTAS, BULEVARES, calleEn, esBulevar, params, porId, nueva, paso, premio, maxPuntos, bot, carrilX, mitad, trazar, punto, curvatura, vCurva, curvaProxima, enRecta };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else root.Arrecife = API;
 })(typeof window !== 'undefined' ? window : globalThis);
