@@ -31,6 +31,7 @@ Guía para conectar cada app: documento «Servidor de juegos en línea — guía
 | Póker | `poker` | 2–9 (+ máquina) | `src/juegos/poker.js` | `motores/poker/poker.js` |
 | UNO | `uno` | 2–10 (+ máquina) | `src/juegos/uno.js` | `motores/uno/uno.js` |
 | Invasores espaciales | `invasores` | 2–6 (reto de puntos, sin máquina) | `src/juegos/invasores.js` | `motores/invasores/invasores.js` |
+| Arrecife al Volante | `arrecife` | 2–6 (reto de puntos en la misma misión, sin máquina) | `src/juegos/arrecife.js` | `motores/arrecife/arrecife.js` |
 
 Martín: Los Caminos del Volcán no usa salas: su **desafío diario** va por HTTP (`GET /reto/hoy`, `POST /reto/enviar`, `POST /reto/ranking`, `src/reto.js`). El servidor repite las pulsaciones con `motores/martin/martin.js` (el mismo archivo que la app) y solo acepta partidas que llegan a la meta; guarda día, nombre, tiempo y agua (`reto-martin.json`, 35 días).
 

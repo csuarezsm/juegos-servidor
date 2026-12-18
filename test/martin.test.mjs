@@ -3,6 +3,9 @@ import { createRequire } from 'module';
 import os from 'os'; import fs from 'fs'; import path from 'path';
 const require = createRequire(import.meta.url);
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'juegos-mt-'));
+// Las partidas de prueba son del 7 de noviembre de 2026 y el servidor borra lo que tiene más de 35 días:
+// el reloj de esta prueba se pone en ese día para que no caduque con el paso del tiempo.
+{ const real = Date.now.bind(Date), desfase = real() - Date.parse('2026-11-07T12:00:00Z'); Date.now = () => real() - desfase; }
 Object.assign(process.env, { DATA_DIR: DIR, RETO_DIA: '2026-11-07', RETO_LIMITE_IP: '40' });
 const PART = JSON.parse(fs.readFileSync(new URL('./martin-partidas.json', import.meta.url), 'utf8'));
 const { crearServidor } = require('../src/server.js');

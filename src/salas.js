@@ -17,6 +17,7 @@ const JUEGOS = {
   poker: require('./juegos/poker'),
   uno: require('./juegos/uno'),
   invasores: require('./juegos/invasores'),
+  arrecife: require('./juegos/arrecife'),
   // ← cada juego nuevo, un módulo con la misma interfaz
 };
 

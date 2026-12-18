@@ -91,6 +91,16 @@
       "descarga": "https://csuarezsm.github.io/Martin/",
       "web": "https://csuarezsm.github.io/Martin/app/",
       "icono": "https://csuarezsm.github.io/Martin/icon.png"
+    },
+    {
+      "id": "arrecife",
+      "nombre": "Arrecife al Volante",
+      "emoji": "🚗",
+      "descripcion": "Conduce por los barrios de Arrecife esquivando peatones, patinetes, socavones e inundaciones.",
+      "android": "com.itcanarias.arrecife",
+      "descarga": "https://csuarezsm.github.io/ArrecifeAlVolante/",
+      "web": "https://csuarezsm.github.io/ArrecifeAlVolante/app/",
+      "icono": "https://csuarezsm.github.io/ArrecifeAlVolante/icon.png"
     }
   ]
 }
