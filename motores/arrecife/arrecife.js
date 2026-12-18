@@ -34,7 +34,8 @@ function params(m) {
     lateral: 6.5 + n('ruedas') * 0.9,        // m/s de lado al cambiar de carril
     agarre: 0.35 + n('ruedas') * 0.12,       // 0..1: cuanto más, menos patina
     suspension: 1 - n('amortig') * 0.13,     // multiplica el daño y el frenazo del socavón
-    chapa: 1 - n('chapa') * 0.1              // multiplica todo el daño
+    chapa: 1 - n('chapa') * 0.1,             // multiplica todo el daño
+    curva: 6.8 + n('ruedas') * 0.45          // m/s² de aceleración lateral antes de derrapar en una curva
   };
 }
 
@@ -44,46 +45,119 @@ function params(m) {
 const MISIONES = [
   { id: 'valterra', barrio: 'Valterra', de: 'Valterra', a: 'Charco de San Ginés', titulo: 'Pescado fresco', emoji: '🐟',
     texto: 'Lleva la caja de pescado del barrio marinero al Charco antes de que abra el bar. Ojo con los que aparcan en doble fila.',
-    len: 900, carriles: 2, clima: 'sol', mar: null, marDesde: 650, tiempo: 110,
+    len: 900, carriles: 2, clima: 'sol', mar: null, marDesde: 650, tiempo: 125,
     d: { peaton: 0.7, patinete: 0.2, coche: 0.6, doble: 0.9, monedas: 3 } },
   { id: 'titerroy', barrio: 'Titerroy', de: 'Titerroy', a: 'el colegio', titulo: 'La salida del cole', emoji: '🎒',
     texto: 'Recoge a tu sobrina a la salida del colegio. A esta hora la gente cruza por donde le da la gana.',
-    len: 1000, carriles: 2, clima: 'sol', mar: null, tiempo: 125,
+    len: 1000, carriles: 2, clima: 'sol', mar: null, tiempo: 140,
     d: { peaton: 2.0, patinete: 0.5, coche: 0.5, doble: 0.8, monedas: 3 } },
   { id: 'altavista', barrio: 'Altavista', de: 'Altavista', a: 'La Vega', titulo: 'El pan de la mañana', emoji: '🥖',
     texto: 'Reparte el pan del horno antes de las nueve. Los semáforos de la zona llevan días en ámbar intermitente.',
-    len: 1200, carriles: 3, clima: 'nubes', mar: null, tiempo: 140,
+    len: 1200, carriles: 3, clima: 'nubes', mar: null, tiempo: 155,
     d: { peaton: 0.8, patinete: 0.4, coche: 0.9, doble: 0.5, semaforo: 0.45, monedas: 3 } },
   { id: 'argana', barrio: 'Argana Alta', de: 'Argana Alta', a: 'Argana Baja', titulo: 'La mudanza', emoji: '📦',
     texto: 'Bajas con el coche lleno de cajas. Las calles están llenas de socavones que salen de un día para otro.',
-    len: 1300, carriles: 2, clima: 'sol', mar: null, tiempo: 150,
+    len: 1300, carriles: 2, clima: 'sol', mar: null, tiempo: 165,
     d: { peaton: 0.8, patinete: 0.4, coche: 0.5, doble: 0.5, socavon: 1.6, monedas: 3 } },
   { id: 'reducto', barrio: 'Las Salinas', de: 'Las Salinas', a: 'Playa del Reducto', titulo: 'Día de playa', emoji: '🏖️',
     texto: 'Tus amigos te esperan en el Reducto con la nevera. Patinetes por la acera, por la calzada y en dirección contraria.',
-    len: 1300, carriles: 2, clima: 'sol', mar: 'izq', marDesde: 800, tiempo: 150,
-    d: { peaton: 1.0, patinete: 2.0, coche: 0.5, doble: 0.5, monedas: 4 } },
+    len: 1300, carriles: 2, clima: 'sol', mar: 'izq', marDesde: 800, tiempo: 165,
+    d: { peaton: 1.0, patinete: 1.6, coche: 0.5, doble: 0.5, monedas: 4 } },
   { id: 'naos', barrio: 'Puerto de Naos', de: 'Puerto de Naos', a: 'Los Mármoles', titulo: 'Al barco a tiempo', emoji: '🚢',
     texto: 'Un pasajero ha olvidado la maleta. Llévasela al muelle antes de que zarpe. Las guaguas no esperan a nadie.',
-    len: 1500, carriles: 3, clima: 'tarde', mar: 'der', marDesde: 0, tiempo: 170,
+    len: 1500, carriles: 3, clima: 'tarde', mar: 'der', marDesde: 0, tiempo: 185,
     d: { peaton: 0.6, patinete: 0.6, coche: 1.1, doble: 0.4, guagua: 0.5, semaforo: 0.25, socavon: 0.5, monedas: 4 } },
   { id: 'maneje', barrio: 'Maneje', de: 'Maneje', a: 'Argana Baja', titulo: 'Calle en obras', emoji: '🚧',
     texto: 'Media ciudad está levantada. Esquiva las obras, los conos y los socavones nuevos.',
-    len: 1400, carriles: 3, clima: 'nubes', mar: null, tiempo: 170,
+    len: 1400, carriles: 3, clima: 'nubes', mar: null, tiempo: 185,
     d: { peaton: 0.6, patinete: 0.6, coche: 0.8, doble: 0.4, obra: 0.9, socavon: 1.0, semaforo: 0.25, monedas: 4 } },
   { id: 'sfjavier', barrio: 'San Francisco Javier', de: 'San Francisco Javier', a: 'Centro de salud de Valterra', titulo: 'Día de lluvia', emoji: '🌧️',
     texto: 'Cuatro gotas y Arrecife se inunda. Lleva a tu abuela a su cita: pasa despacio por el agua o el coche se va de lado.',
-    len: 1400, carriles: 2, clima: 'lluvia', mar: null, tiempo: 175,
+    len: 1400, carriles: 2, clima: 'lluvia', mar: null, tiempo: 190,
     d: { peaton: 0.8, patinete: 0.3, coche: 0.6, doble: 0.5, charco: 1.4, inundacion: 0.45, socavon: 0.6, monedas: 4 } },
   { id: 'bolas', barrio: 'Centro', de: 'el Centro', a: 'el Puente de las Bolas', titulo: 'Tarde de temporal', emoji: '⛈️',
     texto: 'El temporal te pilla en el centro. Calles inundadas, semáforos apagados y gente corriendo para no mojarse.',
-    len: 1600, carriles: 2, clima: 'tormenta', mar: 'izq', marDesde: 1150, tiempo: 200,
+    len: 1600, carriles: 2, clima: 'tormenta', mar: 'izq', marDesde: 1150, tiempo: 225,
     d: { peaton: 1.2, patinete: 0.6, coche: 0.6, doble: 0.5, semaforo: 0.35, charco: 1.2, inundacion: 0.55, socavon: 0.7, monedas: 5 } },
   { id: 'vuelta', barrio: 'Arrecife', de: 'Valterra', a: 'Los Mármoles', titulo: 'La vuelta a Arrecife', emoji: '🏆',
     texto: 'La prueba final: cruzar media ciudad en hora punta con todo lo que Arrecife te puede echar encima.',
-    len: 2200, carriles: 3, clima: 'lluvia', mar: 'der', marDesde: 1700, tiempo: 260,
+    len: 2200, carriles: 3, clima: 'lluvia', mar: 'der', marDesde: 1700, tiempo: 285,
     d: { peaton: 1.2, patinete: 1.2, coche: 1.0, doble: 0.5, guagua: 0.3, semaforo: 0.35, socavon: 1.0, obra: 0.4, charco: 0.8, inundacion: 0.3, monedas: 5 } }
 ];
 const porId = id => MISIONES.find(m => m.id === id) || null;
+/* ---------- El trazado de cada misión: rectas, esquinas, curvas y rotondas ---------- */
+// ['R', metros] recta · ['C', grados (+ a la derecha, − a la izquierda), radio] curva o esquina · ['O', 'recta' | 'izquierda' | 'derecha'] rotonda
+// costa: tramos con agua a un lado [desde, hasta (null = hasta el final), 'izq' | 'der', 'mar' | 'charco' | 'puerto']
+// hitos: lugares de Arrecife que se ven por el camino [metros | 'meta', tipo, 'izq' | 'der']
+const RUTAS = {
+  valterra: { tramos: [['R', 110], ['C', 90, 20], ['R', 150], ['O', 'recta'], ['R', 130], ['C', -45, 45], ['R', 90], ['C', -40, 60]],
+    costa: [[620, null, 'izq', 'charco']], hitos: [[40, 'centrosalud', 'der'], [700, 'barcas', 'izq'], ['meta', 'iglesia', 'der']] },
+  titerroy: { tramos: [['R', 140], ['O', 'izquierda'], ['R', 170], ['C', 90, 18], ['R', 150], ['C', -90, 18], ['R', 120], ['O', 'recta']],
+    costa: [], hitos: [['meta', 'colegio', 'der'], [300, 'parque', 'izq']] },
+  altavista: { tramos: [['R', 160], ['C', 35, 70], ['R', 200], ['O', 'derecha'], ['R', 220], ['C', -25, 90], ['R', 160]],
+    costa: [], hitos: [[120, 'panaderia', 'der'], [620, 'parque', 'der'], ['meta', 'mercadillo', 'izq']] },
+  argana: { tramos: [['R', 120], ['C', -90, 18], ['R', 160], ['C', 90, 20], ['R', 180], ['O', 'recta'], ['R', 160], ['C', 60, 30], ['R', 140]],
+    costa: [], hitos: [[60, 'mudanza', 'der'], [700, 'parque', 'izq'], ['meta', 'mudanza', 'izq']] },
+  reducto: { tramos: [['R', 150], ['C', 90, 20], ['R', 180], ['O', 'izquierda'], ['R', 170], ['C', -30, 60], ['R', 400]],
+    costa: [[760, null, 'izq', 'mar']], hitos: [[820, 'playa', 'izq'], ['meta', 'granhotel', 'der'], [1100, 'playa', 'izq']] },
+  naos: { tramos: [['R', 200], ['C', 30, 80], ['R', 260], ['O', 'recta'], ['R', 260], ['C', -40, 60], ['R', 300], ['C', 30, 80]],
+    costa: [[0, 520, 'der', 'puerto'], [760, null, 'der', 'mar']], hitos: [[120, 'barcas', 'der'], [380, 'barcas', 'der'], [880, 'sanjose', 'der'], ['meta', 'crucero', 'der']] },
+  maneje: { tramos: [['R', 150], ['O', 'derecha'], ['R', 200], ['C', -90, 20], ['R', 220], ['O', 'izquierda'], ['R', 180], ['C', 45, 40], ['R', 160]],
+    costa: [], hitos: [[330, 'grua', 'der'], [880, 'grua', 'izq'], ['meta', 'parque', 'der']] },
+  sfjavier: { tramos: [['R', 170], ['C', 90, 20], ['R', 200], ['O', 'recta'], ['R', 230], ['C', -90, 18], ['R', 200], ['C', 30, 60]],
+    costa: [], hitos: [[200, 'parque', 'izq'], ['meta', 'centrosalud', 'der']] },
+  bolas: { tramos: [['R', 180], ['C', -90, 18], ['R', 220], ['O', 'izquierda'], ['R', 200], ['C', 45, 40], ['R', 160], ['C', -60, 35], ['R', 300]],
+    costa: [[1130, null, 'izq', 'mar']], hitos: [[90, 'iglesia', 'izq'], [1180, 'granhotel', 'der'], ['meta', 'castillo', 'izq']], finMar: true },
+  vuelta: { tramos: [['R', 150], ['C', 90, 20], ['R', 200], ['O', 'recta'], ['R', 230], ['C', -90, 18], ['R', 250], ['O', 'izquierda'], ['R', 260], ['C', 45, 40], ['R', 230], ['C', -30, 70], ['R', 500]],
+    costa: [[1680, null, 'der', 'mar']], hitos: [[60, 'barcas', 'izq'], [600, 'colegio', 'der'], [1300, 'parque', 'izq'], [1760, 'sanjose', 'der'], ['meta', 'crucero', 'der']] }
+};
+const ROTONDA = { recta: [['C', 40, 13], ['C', -80, 18], ['C', 40, 13]], izquierda: [['C', 40, 13], ['C', -170, 18], ['C', 40, 13]], derecha: [['C', 40, 13], ['C', -30, 18], ['C', 80, 15]] };
+// Convierte la lista de tramos en segmentos con su principio (x, z, rumbo) y su curvatura. Rumbo 0 = hacia +z; positivo = a la derecha.
+function trazar(m) {
+  const r = RUTAS[m.id] || { tramos: [], costa: [], hitos: [] }, segs = [];
+  let s = 0, x = 0, z = 0, th = 0, nRot = 0;
+  const pon = (t, len, k, rot) => {
+    segs.push({ t, s0: s, len, k, x0: x, z0: z, th0: th, rot: rot || 0 });
+    if (k === 0) { x += Math.sin(th) * len; z += Math.cos(th) * len; }
+    else { const th1 = th + k * len; x += (Math.cos(th) - Math.cos(th1)) / k; z += (Math.sin(th1) - Math.sin(th)) / k; th = th1; }
+    s += len;
+  };
+  for (const tr of r.tramos) {
+    if (tr[0] === 'R') pon('R', tr[1], 0);
+    else if (tr[0] === 'C') { const a = tr[1] * Math.PI / 180; pon('C', Math.abs(a) * tr[2], Math.sign(a) / tr[2]); }
+    else if (tr[0] === 'O') { nRot++; for (const c of ROTONDA[tr[1]] || ROTONDA.recta) { const a = c[1] * Math.PI / 180; pon('C', Math.abs(a) * c[2], Math.sign(a) / c[2], nRot); } }
+  }
+  if (s < m.len + 260) pon('R', m.len + 260 - s, 0);
+  return segs;
+}
+const segDe = (g, s) => { const r = g.ruta; let i = 0; while (i < r.length - 1 && r[i + 1].s0 <= s) i++; return r[i]; };
+// Punto del trazado a la distancia s y desplazado lat metros a la derecha: { x, z, th }
+function punto(g, s, lat) {
+  const sg = segDe(g, s), d = s - sg.s0;
+  let x, z, th;
+  if (sg.k === 0) { th = sg.th0; x = sg.x0 + Math.sin(th) * d; z = sg.z0 + Math.cos(th) * d; }
+  else { th = sg.th0 + sg.k * d; x = sg.x0 + (Math.cos(sg.th0) - Math.cos(th)) / sg.k; z = sg.z0 + (Math.sin(th) - Math.sin(sg.th0)) / sg.k; }
+  lat = lat || 0;
+  return { x: x + Math.cos(th) * lat, z: z - Math.sin(th) * lat, th };
+}
+const curvatura = (g, s) => segDe(g, s).k;
+// Velocidad máxima segura en una curva de curvatura k (m/s)
+const vCurva = (g, k) => (k ? Math.sqrt(agarreCurva(g) / Math.abs(k)) : Infinity);
+const agarreCurva = g => g.p.curva * (g.clima === 'lluvia' || g.clima === 'tormenta' ? 0.78 : 1);
+// La próxima curva que obliga a frenar (para el aviso y la máquina): { dist, v, dir, rot }
+function curvaProxima(g, mira) {
+  mira = mira || 90;
+  for (const sg of g.ruta) {
+    if (sg.s0 + sg.len < g.z || sg.k === 0) continue;
+    if (sg.s0 > g.z + mira) break;
+    const v = vCurva(g, sg.k);
+    if (v < g.p.vmax * 0.98) return { dist: Math.max(0, sg.s0 - g.z), v, dir: Math.sign(sg.k), rot: sg.rot, s0: sg.s0 };
+  }
+  return null;
+}
+// ¿Está el tramo [z0, z1] en recta (con margen)?
+const enRecta = (g, z0, z1, margen) => { const mg = margen == null ? 10 : margen; return !g.ruta.some(sg => sg.k !== 0 && sg.s0 < z1 + mg && sg.s0 + sg.len > z0 - mg); };
+
 
 /* ---------- Azar determinista ---------- */
 function rng(g) {                                       // mulberry32 con el estado dentro de g
@@ -103,13 +177,13 @@ const mitad = g => g.carriles * CARRIL / 2;
 function generar(g, m) {
   const fijos = [], avisos = [], cruces = [];
   const L = m.len, n100 = L / 100, d = m.d;
-  const libre = (z0, z1) => !fijos.some(o => o.z1 > z0 - 6 && o.z0 < z1 + 6 && o.bloquea);
+  const libre = (z0, z1) => enRecta(g, z0, z1, 8) && !fijos.some(o => o.z1 > z0 - 14 && o.z0 < z1 + 14 && o.bloquea);
   const ultimo = g.carriles - 1;
   // Cruces con semáforo averiado: una calle cruza la tuya
   const nCru = Math.round((d.semaforo || 0) * n100);
   for (let k = 0; k < nCru; k++) {
     const z = Math.round(entre(g, 150, L - 120) / 10) * 10;
-    if (cruces.some(c => Math.abs(c - z) < 160)) continue;
+    if (cruces.some(c => Math.abs(c - z) < 160) || !enRecta(g, z - 45, z + 45, 0)) continue;
     cruces.push(z);
   }
   cruces.sort((a, b) => a - b);
@@ -147,7 +221,7 @@ function generar(g, m) {
   const nCh = Math.round((d.charco || 0) * n100);
   for (let k = 0; k < nCh; k++) {
     const z0 = entre(g, 60, L - 40), l = entre(g, 6, 12), c = ent(g, g.carriles);
-    if (!libre(z0, z0 + l)) continue;
+    if (!enRecta(g, z0, z0 + l, 8)) continue;
     fijos.push({ t: 'charco', carril: c, z0, z1: z0 + l, bloquea: false });
   }
   const nIn = Math.round((d.inundacion || 0) * n100);
@@ -160,14 +234,16 @@ function generar(g, m) {
   const nMon = Math.round((d.monedas || 0) * n100 / 3);
   for (let k = 0; k < nMon; k++) {
     const z0 = entre(g, 40, L - 40), c = ent(g, g.carriles);
+    if (!enRecta(g, z0, z0 + 15, 4)) continue;
     for (let i = 0; i < 5; i++) fijos.push({ t: 'moneda', carril: c, x: carrilX(g, c), z0: z0 + i * 3.5 - 0.4, z1: z0 + i * 3.5 + 0.4, z: z0 + i * 3.5, cogida: false, bloquea: false });
   }
   // Gente y tráfico: aparecen al acercarte
-  const repartir = (dens, fn) => { const n = Math.round((dens || 0) * n100); for (let k = 0; k < n; k++) fn(entre(g, 70, L - 25)); };
+  // la gente y los patinetes, en las rectas (en las curvas y rotondas solo hay tráfico)
+  const repartir = (dens, fn, todo) => { const n = Math.round((dens || 0) * n100); for (let k = 0; k < n; k++) { let z = entre(g, 70, L - 25); for (let i = 0; i < 6 && !todo && !enRecta(g, z - 20, z + 15, 0); i++) z = entre(g, 70, L - 25); fn(z); } };
   repartir(d.peaton, z => avisos.push({ t: 'peaton', z, dist: entre(g, 34, 48), lado: rng(g) < 0.5 ? -1 : 1, v: entre(g, 1.1, 1.7), movil: rng(g) < 0.3, corre: m.clima === 'tormenta' && rng(g) < 0.5, look: ent(g, 8) }));
   repartir(d.patinete, z => avisos.push({ t: 'patinete', z, dist: entre(g, 45, 70), modo: ['contra', 'zigzag', 'cruza', 'acera'][ent(g, 4)], lado: rng(g) < 0.5 ? -1 : 1, carril: ent(g, g.carriles), look: ent(g, 8) }));
-  repartir(d.coche, z => avisos.push({ t: 'coche', z, dist: 80, carril: ent(g, g.carriles), v: entre(g, 5, 9), color: ent(g, 6), frena: rng(g) < 0.35 }));
-  repartir(d.guagua, z => avisos.push({ t: 'guagua', z, dist: 90, carril: ultimo, v: entre(g, 4, 6) }));
+  repartir(d.coche, z => avisos.push({ t: 'coche', z, dist: 80, carril: ent(g, g.carriles), v: entre(g, 5, 9), color: ent(g, 6), frena: rng(g) < 0.35 }), true);
+  repartir(d.guagua, z => avisos.push({ t: 'guagua', z, dist: 90, carril: ultimo, v: entre(g, 4, 6) }), true);
   fijos.sort((a, b) => a.z0 - b.z0);
   avisos.sort((a, b) => (a.z - a.dist) - (b.z - b.dist));
   g.fijos = fijos; g.avisos = avisos; g.cruces = cruces;
@@ -184,6 +260,7 @@ function nueva(o) {
     moviles: [], nid: 1, avisoIdx: 0, mensaje: null, ev: [] };
   if (m.carriles === 3) g.carril = 1;
   g.rs = g.seed;
+  g.ruta = trazar(m);
   generar(g, m);
   g.x = carrilX(g, g.carril);
   return g;
@@ -269,8 +346,24 @@ function paso(g, e) {
   else g.derrape = 0;
   const dx = objetivo - g.x, lat = p.lateral * (mojado ? 0.85 : 1);
   g.vx = Math.abs(dx) < lat * DT ? dx / DT : Math.sign(dx) * lat;
-  if (g.aqua <= 0) g.x += g.vx * DT;
-  g.x = Math.max(-H + COCHE.w / 2 + 0.1, Math.min(H - COCHE.w / 2 - 0.1, g.x));
+  // En las curvas: si vas más rápido de lo que agarran las ruedas, el coche se va hacia fuera
+  const k = curvatura(g, g.z), exceso = g.vel * g.vel * Math.abs(k) - agarreCurva(g);
+  g.sale = 0;
+  if (k && exceso > 0) {
+    g.sale = Math.min(7, 0.8 + exceso * 1.1);                 // m/s hacia fuera de la curva
+    g.x -= Math.sign(k) * g.sale * DT;
+    g.vel = Math.max(0, g.vel - exceso * 0.35 * DT);
+    if (!g.avisoCurva) { g.avisoCurva = true; g.ev.push('derrapa'); g.mensaje = { t: '¡Muy rápido en la curva!', n: 80 }; }
+  } else if (!k) g.avisoCurva = false;
+  if (g.aqua <= 0 && !(g.sale > 1.2)) g.x += g.vx * DT;
+  const borde = H - COCHE.w / 2 - 0.1;
+  if (g.sale && Math.abs(g.x) >= borde && Math.sign(-k) === Math.sign(g.x)) {     // contra el bordillo de fuera
+    if (golpe(g, 7, 'bordillo', '¡Contra el bordillo!')) g.vel *= 0.55;
+  }
+  g.x = Math.max(-borde, Math.min(borde, g.x));
+  // aviso de la próxima curva cerrada (una vez por curva)
+  const cp = curvaProxima(g, 60);
+  if (cp && cp.dist > 0 && g.curvaAvisada !== cp.s0) { g.curvaAvisada = cp.s0; g.ev.push('curva'); }
   g.z += g.vel * DT;
   activar(g);
   // Objetos fijos
@@ -291,6 +384,11 @@ function paso(g, e) {
       if (solapa(g.x, g.z, COCHE.w, COCHE.l, ox, (o.z0 + o.z1) / 2, ow, o.z1 - o.z0)) {
         if (golpe(g, o.t === 'obra' ? 14 : 20, 'choque', o.t === 'obra' ? '¡Contra las obras!' : '¡Contra el de la doble fila!')) { g.vel = Math.min(g.vel, 2); }
         if (g.z < (o.z0 + o.z1) / 2) g.z = Math.min(g.z, o.z0 - COCHE.l / 2 - 0.05);
+        else {                                                    // de lado: se aparta al otro carril (no se queda encajado)
+          const lado = g.x >= ox ? 1 : -1, nx = ox + lado * ((ow + COCHE.w) / 2 + 0.05);
+          if (Math.abs(nx) <= H - COCHE.w / 2) { g.x = nx; g.carril = Math.max(0, Math.min(g.carriles - 1, g.carril + lado)); }
+          else { g.x = ox - lado * ((ow + COCHE.w) / 2 + 0.05); g.carril = Math.max(0, Math.min(g.carriles - 1, g.carril - lado)); }
+        }
       }
     }
   }
@@ -336,8 +434,7 @@ function paso(g, e) {
       if (golpe(g, m.t === 'guagua' ? 25 : 20, 'choque', m.t === 'guagua' ? '¡Contra la guagua!' : '¡Por alcance!')) g.vel = Math.min(g.vel, m.vz * 0.5);
       if (g.z < m.z) g.z = Math.min(g.z, m.z - (m.l + COCHE.l) / 2 - 0.05);
     } else if (m.t === 'cruza') {
-      if (golpe(g, 25, 'choque', '¡Choque en el cruce!')) g.vel = 0;
-      m.vx *= 0.3;
+      if (golpe(g, 25, 'choque', '¡Choque en el cruce!')) g.vel = 0;            // el otro coche sigue su camino
     }
   }
   // Fuera de la vista: se borran
@@ -416,11 +513,26 @@ function bot(g) {
   // ¿llego a ese carril? si hay que cruzar otro bloqueado de cerca, me quedo
   if (Math.abs(mejor - g.carril) === 2 && libre[1] < 6) mejor = g.carril;
   const parar = (g.vel * g.vel) / (2 * g.p.freno) + 3 + g.vel * 0.15;
-  const frenar = frenarAgua || libre[mejor] < parar || (libre[g.carril] < parar && Math.abs(carrilX(g, mejor) - g.x) > 1.2);
+  // curvas: llegar a cada una a su velocidad segura
+  let frenoCurva = false;
+  for (const sg of g.ruta) {
+    if (sg.k === 0 || sg.s0 + sg.len < g.z) continue;
+    const dz = sg.s0 - g.z; if (dz > 110) break;
+    const vt = vCurva(g, sg.k) * 0.9;
+    if (g.vel > vt && (dz <= 0 || g.vel * g.vel - vt * vt > 2 * g.p.freno * 0.8 * Math.max(0, dz - 3))) frenoCurva = true;
+  }
+  const frenar = frenarAgua || frenoCurva || libre[mejor] < parar || (libre[g.carril] < parar && Math.abs(carrilX(g, mejor) - g.x) > 1.2);
+  // si lleva rato parado, prueba otro carril y avanza despacio (no se queda encajado para siempre)
+  g._quieto = g.vel < 0.6 && frenar ? (g._quieto || 0) + 1 : 0;
+  if (g._quieto > 120) {
+    let otro = g.carril;
+    for (let c = 0; c < g.carriles; c++) if (c !== g.carril && (otro === g.carril || libre[c] > libre[otro])) otro = c;
+    if (libre[g.carril] > 1.5 || otro !== g.carril) return { carril: Math.sign(otro - g.carril), freno: false };
+  }
   return { carril: Math.sign(mejor - g.carril), freno: frenar };
 }
 
-const API = { DT, CARRIL, COCHE, MISIONES, MEJORAS, PRECIOS, MAX_NIVEL, params, porId, nueva, paso, premio, maxPuntos, bot, carrilX, mitad };
+const API = { DT, CARRIL, COCHE, MISIONES, MEJORAS, PRECIOS, MAX_NIVEL, RUTAS, params, porId, nueva, paso, premio, maxPuntos, bot, carrilX, mitad, trazar, punto, curvatura, vCurva, curvaProxima, enRecta };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 else root.Arrecife = API;
 })(typeof window !== 'undefined' ? window : globalThis);
